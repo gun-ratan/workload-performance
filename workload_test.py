@@ -1,18 +1,6 @@
 """
 Does workload affect performance?
 Computing Systems - Mission 3, Option 1
-
-The task: create a list of N random whole numbers and sort it.
-The program runs this task at several workload sizes, repeats each size
-a few times, and records:
-  - execution time (seconds) for every run
-  - peak memory used by the task (megabytes), measured in a separate run
-
-Results are printed as a table and saved to results.csv.
-
-Usage (from Command Prompt or PowerShell, inside this folder):
-    python workload_test.py                 # default sizes
-    python workload_test.py 100000 1000000  # your own sizes
 """
 
 import csv
@@ -25,8 +13,8 @@ import tracemalloc
 from datetime import datetime
 
 DEFAULT_SIZES = [100_000, 500_000, 1_000_000, 2_000_000]
-REPEATS = 5          # timed runs per size
-SEED = 42            # fixed seed so every run uses the same numbers
+REPEATS = 5         
+SEED = 42           
 
 
 def task(n):
@@ -34,7 +22,7 @@ def task(n):
     rng = random.Random(SEED)
     numbers = [rng.randint(0, 1_000_000) for _ in range(n)]
     numbers.sort()
-    return numbers[0]  # return something so the work cannot be skipped
+    return numbers[0]  
 
 
 def time_task(n):
@@ -64,7 +52,7 @@ def main():
     print(f"Sizes          : {sizes}   Repeats per size: {REPEATS}")
     print("=" * 66)
 
-    task(10_000)  # small warm-up run, not recorded
+    task(10_000)  
 
     rows = []
     for n in sizes:
